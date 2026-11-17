@@ -15,7 +15,7 @@ import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.UUID;
 
 public record MultiBattleActorUpdatePacket(int side, int slot, boolean isAlly, BattleInitializePacket.BattleActorDTO actor) implements CustomPacketPayload, ClientPacket {
-    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(AsymmetricBattlesAPI.MODID, "multi_battle_actor_update");
+    public static final Identifier ID = Identifier.fromNamespaceAndPath(AsymmetricBattlesAPI.MODID, "multi_battle_actor_update");
     public static final Type<MultiBattleActorUpdatePacket> PACKET_TYPE = new Type<>(ID);
     public static final StreamCodec<RegistryFriendlyByteBuf, MultiBattleActorUpdatePacket> CODEC = StreamCodec.ofMember(MultiBattleActorUpdatePacket::write, MultiBattleActorUpdatePacket::read);
 

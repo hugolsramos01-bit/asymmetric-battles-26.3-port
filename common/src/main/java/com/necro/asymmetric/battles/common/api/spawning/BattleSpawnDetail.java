@@ -28,7 +28,7 @@ import com.necro.asymmetric.battles.common.util.IBattleSpawn;
 import kotlin.ranges.IntRange;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
@@ -49,11 +49,11 @@ public class BattleSpawnDetail extends BattleSpawnTarget implements JsonSerializ
         .registerTypeAdapter(TypeToken.getParameterized(RegistryLikeCondition.class, Block.class).getType(), BlockLikeConditionAdapter.INSTANCE)
         .registerTypeAdapter(TypeToken.getParameterized(RegistryLikeCondition.class, Fluid.class).getType(), FluidLikeConditionAdapter.INSTANCE)
         .registerTypeAdapter(
-            TypeToken.getParameterized(Either.class, ResourceLocation.class, TypeToken.getParameterized(TagKey.class, Structure.class).getType()).getType(),
+            TypeToken.getParameterized(Either.class, Identifier.class, TypeToken.getParameterized(TagKey.class, Structure.class).getType()).getType(),
             new EitherIdentifierOrTagAdapter<>(Registries.STRUCTURE)
         )
         .registerTypeAdapter(SpawnablePositionType.class, RegisteredSpawnablePositionAdapter.INSTANCE)
-        .registerTypeAdapter(ResourceLocation.class, IdentifierAdapter.INSTANCE)
+        .registerTypeAdapter(Identifier.class, IdentifierAdapter.INSTANCE)
         .registerTypeAdapter(SpawningCondition.class, SpawningConditionAdapter.INSTANCE)
         .registerTypeAdapter(TimeRange.class, TimeRange.Companion.getAdapter())
         .registerTypeAdapter(MoonPhaseRange.class, new IntRangesAdapter<>(MoonPhaseRange.Companion.getMoonPhaseRanges(), MoonPhaseRange::new))

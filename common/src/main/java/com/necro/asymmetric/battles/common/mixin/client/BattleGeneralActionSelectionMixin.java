@@ -17,7 +17,7 @@ import kotlin.jvm.functions.Function0;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -30,7 +30,7 @@ import static com.cobblemon.mod.common.util.LocalizationUtilsKt.battleLang;
 @Mixin(BattleGeneralActionSelection.class)
 public abstract class BattleGeneralActionSelectionMixin {
     @Shadow
-    protected abstract void addOption(int rank, MutableComponent text, ResourceLocation texture, Function0<Unit> onClick);
+    protected abstract void addOption(int rank, MutableComponent text, Identifier texture, Function0<Unit> onClick);
 
     @Shadow
     public abstract void playDownSound(@NotNull SoundManager soundManager);
@@ -59,7 +59,7 @@ public abstract class BattleGeneralActionSelectionMixin {
             battle.setMinimised(true);
             String prompt = active == 1 ? "throw_pokeball_prompt" : "pokeball_not_alone";
             if (Minecraft.getInstance().player != null) {
-                Minecraft.getInstance().player.displayClientMessage(battleLang(prompt), false);
+                Minecraft.getInstance().player.sendSystemMessage(battleLang(prompt));
             }
             this.playDownSound(Minecraft.getInstance().getSoundManager());
             return Unit.INSTANCE;

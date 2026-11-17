@@ -106,7 +106,7 @@ public class HordeBattleActor extends MultiPokemonBattleActor implements Fleeabl
     @Override
     public @Nullable Pair<ServerLevel, Vec3> getWorldAndPosition() {
         ServerPlayer ownerPlayer = this.leader.getEffectedPokemon().getOwnerPlayer();
-        if (ownerPlayer != null) return new Pair<>(ownerPlayer.serverLevel(), ownerPlayer.position());
+        if (ownerPlayer != null) return new Pair<>(ownerPlayer.level(), ownerPlayer.position());
 
         PokemonEntity entity = this.getEntity();
         if (entity == null) return null;

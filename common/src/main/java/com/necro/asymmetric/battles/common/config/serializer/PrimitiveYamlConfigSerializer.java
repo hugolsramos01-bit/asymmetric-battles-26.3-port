@@ -13,7 +13,7 @@ import me.shedaniel.cloth.clothconfig.shadowed.org.yaml.snakeyaml.Yaml;
 import me.shedaniel.cloth.clothconfig.shadowed.org.yaml.snakeyaml.constructor.SafeConstructor;
 import me.shedaniel.cloth.clothconfig.shadowed.org.yaml.snakeyaml.representer.Representer;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
 
@@ -36,7 +36,7 @@ public class PrimitiveYamlConfigSerializer<T extends ConfigData> implements Conf
     private final Yaml yaml;
 
     static {
-        registerGlobal(ResourceLocation.class, YamlAdapter.of(Object::toString, raw -> ResourceLocation.parse(String.valueOf(raw).trim())));
+        registerGlobal(Identifier.class, YamlAdapter.of(Object::toString, raw -> Identifier.parse(String.valueOf(raw).trim())));
         registerGlobal(UUID.class, YamlAdapter.of(Object::toString, raw -> UUID.fromString(String.valueOf(raw).trim())));
         registerGlobal(Path.class, YamlAdapter.of(p -> p.toString().replace('\\', '/'), raw -> Path.of(String.valueOf(raw).trim())));
         registerGlobal(BlockPos.class, YamlAdapter.of(

@@ -13,7 +13,7 @@ import com.github.yajatkaul.mega_showdown.client.battle.storage.BattlePokemonMem
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -33,7 +33,7 @@ public abstract class BattleHUDMixin {
     }
 
     @Inject(method = "drawStatChanges", at = @At("HEAD"), cancellable = true)
-    private static void disableStatChangesForRaids(GuiGraphics context, ActiveClientBattlePokemon pokemon, boolean isLeft, int rank, boolean isCompact, CallbackInfo ci) {
+    private static void disableStatChangesForRaids(GuiGraphicsExtractor context, ActiveClientBattlePokemon pokemon, boolean isLeft, int rank, boolean isCompact, CallbackInfo ci) {
         ClientBattle battle = CobblemonClient.INSTANCE.getBattle();
         if (battle == null) return;
         if (battle.getBattleFormat().getBattleType().getName().equalsIgnoreCase("raid")) ci.cancel();

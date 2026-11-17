@@ -12,7 +12,7 @@ import com.necro.asymmetric.battles.common.battle.InvalidDummyActorError;
 import com.necro.asymmetric.battles.common.api.actor.DummyBattleActor;
 import com.necro.asymmetric.battles.common.util.PokemonLocatorUtils;
 import kotlin.Unit;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import org.jetbrains.annotations.Nullable;
 
@@ -158,8 +158,8 @@ public class AsymmetricBattleBuilder {
             errors.getGeneralErrors().add(new InvalidDummyActorError());
         }
         else {
-            ResourceLocation side1Theme = getBattleTheme(p1);
-            ResourceLocation side2Theme = getBattleTheme(p2);
+            Identifier side1Theme = getBattleTheme(p1);
+            Identifier side2Theme = getBattleTheme(p2);
             checkPlayerActor(p1, errors, side2Theme, adjustLevel, battlePartyStores);
             checkPlayerActor(p2, errors, side2Theme, adjustLevel, battlePartyStores);
             checkPlayerActor(p3, errors, side1Theme, adjustLevel, battlePartyStores);
@@ -222,7 +222,7 @@ public class AsymmetricBattleBuilder {
      * @param adjustLevel        Target level scaling, or {@code -1}.
      * @param battlePartyStores  Output list storing temporary cloned party data for level-scaled battles.
      */
-    private static void checkPlayerActor(BattleActor actor, ErroredBattleStart errors, @Nullable ResourceLocation battleTheme, int adjustLevel, List<PlayerPartyStore> battlePartyStores) {
+    private static void checkPlayerActor(BattleActor actor, ErroredBattleStart errors, @Nullable Identifier battleTheme, int adjustLevel, List<PlayerPartyStore> battlePartyStores) {
         if (!(actor instanceof PlayerBattleActor playerActor)) return;
         ServerPlayer player = playerActor.getEntity();
         if (player == null) return;
@@ -263,9 +263,9 @@ public class AsymmetricBattleBuilder {
      * Resolves the custom battle BGM theme associated with an actor or its underlying entity.
      *
      * @param actor The battle actor to query.
-     * @return The {@link ResourceLocation} of the battle theme, or {@code null} if none is specified.
+     * @return The {@link Identifier} of the battle theme, or {@code null} if none is specified.
      */
-    private static ResourceLocation getBattleTheme(BattleActor actor) {
+    private static Identifier getBattleTheme(BattleActor actor) {
         return switch (actor) {
             case PlayerBattleActor playerActor -> playerActor.getBattleTheme();
             case PokemonBattleActor pokemonActor when pokemonActor.getEntity() != null -> pokemonActor.getEntity().getBattleTheme();

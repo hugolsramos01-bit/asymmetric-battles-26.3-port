@@ -1,196 +1,26 @@
 plugins {
-    id 'dev.architectury.loom' version '1.13-SNAPSHOT' apply false
-    id 'architectury-plugin' version '3.4-SNAPSHOT'
-    id 'com.gradleup.shadow' version '9.6.1' apply false
-    id 'org.jetbrains.kotlin.jvm' version '2.2.10'
-    id 'maven-publish'
-    id "me.modmuss50.mod-publish-plugin" version "2.2.1"
+    id 'dev.architectury.loom-no-remap' version '1.17.493' apply false
+    id 'architectury-plugin' version '3.5.170'
+    id 'org.jetbrains.kotlin.jvm' version '2.4.20'
 }
-
-architectury {
-    minecraft = project.minecraft_version
-}
-
-allprojects {
-    group = rootProject.maven_group
-    version = rootProject.mod_version
-}
-
-Properties dotenv = new Properties()
-File envFile = file(".env")
-
-if (envFile.exists()) {
-    envFile.withInputStream { stream -> dotenv.load(stream) }
-}
-
-def resolveEnv = { String key ->
-    String value = dotenv.getProperty(key)
-    return value != null ? value : System.getenv(key)
-}
-
+architectury { minecraft = project.minecraft_version }
+allprojects { group = rootProject.maven_group; version = rootProject.mod_version }
 subprojects {
-    apply plugin: 'dev.architectury.loom'
+    apply plugin: 'dev.architectury.loom-no-remap'
     apply plugin: 'architectury-plugin'
     apply plugin: 'org.jetbrains.kotlin.jvm'
-    apply plugin: 'maven-publish'
-
-    idea {
-        module {
-            downloadSources = true
-            downloadJavadoc = true
-        }
-    }
-
-    base {
-        archivesName = "$rootProject.archives_name-$project.name"
-    }
-
     repositories {
-        maven { url = "https://maven.impactdev.net/repository/development/" }
-        maven { url = "https://thedarkcolour.github.io/KotlinForForge/"}
-        maven { url = "https://api.modrinth.com/maven" }
-        maven { url = "https://maven.wispforest.io/releases" }
-        maven { url = "https://maven.su5ed.dev/releases" }
-        maven {
-            url = "https://www.cursemaven.com"
-            content {
-                includeGroup "curse.maven"
-            }
-        }
-        maven {
-            name = "Fuzs Mod Resources"
-            url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/"
-        }
-        maven {
-            name = "Terraformers"
-            url = "https://maven.terraformersmc.com/"
-        }
+        mavenLocal(); mavenCentral()
+        maven { url = uri('https://maven.fabricmc.net/') }
+        maven { url = uri('https://maven.architectury.dev/') }
+        maven { url = uri('https://api.modrinth.com/maven') }
+        maven { url = uri('https://www.cursemaven.com') }
+        maven { url = uri('https://maven.impactdev.net/repository/development/') }
+        maven { url = uri('https://maven.cobbled-creators.org/releases/') }
+        maven { url = uri('https://maven.wispforest.io/releases') }
+        maven { url = uri('https://maven.terraformersmc.com/releases/') }
+        maven { url = uri(rootProject.file('../cobblemon-26.3-port/deps')) }
     }
-
-    dependencies {
-        minecraft "net.minecraft:minecraft:$rootProject.minecraft_version"
-        mappings loom.officialMojangMappings()
-    }
-
-    java {
-        sourceCompatibility = JavaVersion.VERSION_21
-        targetCompatibility = JavaVersion.VERSION_21
-        withSourcesJar()
-    }
-
-    publishing {
-        publications {
-            create("mavenJava", MavenPublication) {
-                groupId = rootProject.maven_group
-                artifactId = "${rootProject.archives_name}-${project.name}"
-                version = rootProject.mod_version
-                from components["java"]
-
-                pom.withXml {
-                    def root = asNode()
-                    root.get("dependencies").each { root.remove(it as Node) }
-                }
-            }
-
-            create("mavenJavaSnapshot", MavenPublication) {
-                groupId = rootProject.maven_group
-                artifactId = "${rootProject.archives_name}-${project.name}"
-                version = "${rootProject.mod_version}-SNAPSHOT"
-                from components["java"]
-
-                pom.withXml {
-                    def root = asNode()
-                    root.get("dependencies").each { root.remove(it as Node) }
-                }
-            }
-        }
-
-        repositories {
-            maven {
-                name = "ReleasesCCMaven"
-                url = uri("https://maven.cobbled-creators.org/releases")
-
-                credentials {
-                    username = resolveEnv("CCM_USER")
-                    password = resolveEnv("CCM_TOKEN")
-                }
-            }
-            maven {
-                name = "SnapshotsCCMaven"
-                url = uri("https://maven.cobbled-creators.org/snapshots")
-
-                credentials {
-                    username = resolveEnv("CCM_USER")
-                    password = resolveEnv("CCM_TOKEN")
-                }
-            }
-        }
-    }
-
-    tasks.withType(PublishToMavenRepository).configureEach {
-        onlyIf {
-            def isSnapshot = it.publication.version.endsWith("-SNAPSHOT")
-            def isSnapshotRepository = it.repository.name == "SnapshotsCCMaven"
-            isSnapshot == isSnapshotRepository
-        }
-    }
-
-    tasks.withType(JavaCompile).configureEach {
-        it.options.release = 21
-    }
-
-    tasks.withType(GenerateModuleMetadata).configureEach {
-        enabled = false
-    }
-}
-
-publishMods {
-    changelog = file("CHANGELOG.md").text
-    type = STABLE
-
-    def cfOptions = curseforgeOptions {
-        accessToken = resolveEnv("CURSEFORGE_TOKEN")
-        projectId = project.curseforge_id
-        minecraftVersions.add(project.minecraft_version)
-        javaVersions.add(JavaVersion.VERSION_21)
-        clientRequired = true
-        serverRequired = true
-        projectSlug = "asymmetric-battles-api"
-    }
-
-    def mrOptions = modrinthOptions {
-        accessToken = resolveEnv("MODRINTH_TOKEN")
-        projectId = project.modrinth_id
-        minecraftVersions.add(project.minecraft_version)
-    }
-
-    curseforge("curseforgeFabric") {
-        from cfOptions
-        file project(":fabric")
-        displayName = file.map { it.asFile.name }
-        modLoaders.add("fabric")
-        requires("cobblemon")
-    }
-
-    curseforge("curseforgeNeoForge") {
-        from cfOptions
-        file project(":neoforge")
-        displayName = file.map { it.asFile.name }
-        modLoaders.add("neoforge")
-        requires("cobblemon")
-    }
-
-    modrinth("modrinthFabric") {
-        from mrOptions
-        file project(":fabric")
-        modLoaders.add("fabric")
-        requires("cobblemon")
-    }
-
-    modrinth("modrinthNeoForge") {
-        from mrOptions
-        file project(":neoforge")
-        modLoaders.add("neoforge")
-        requires("cobblemon")
-    }
+    dependencies { minecraft "net.minecraft:minecraft:$rootProject.minecraft_version" }
+    java { sourceCompatibility = JavaVersion.VERSION_25; targetCompatibility = JavaVersion.VERSION_25 }
 }

@@ -22,9 +22,10 @@ import com.necro.asymmetric.battles.common.api.actor.DummyBattleActor;
 import kotlin.Unit;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import org.jetbrains.annotations.Nullable;
@@ -62,12 +63,12 @@ public abstract class EmptyPokeBallEntityMixin extends ThrowableItemProjectile {
         method = "onHitEntity",
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/world/entity/LivingEntity;sendSystemMessage(Lnet/minecraft/network/chat/Component;)V",
-            ordinal = 1
+            target = "Lnet/minecraft/server/level/ServerPlayer;sendSystemMessage(Lnet/minecraft/network/chat/Component;)V",
+            ordinal = 3
         ),
         remap = false
     )
-    private void bypassSend(LivingEntity instance, Component component, Operation<Void> original, @Local(argsOnly = true) EntityHitResult hitResult, @Share("bypassDrop") LocalBooleanRef bypassDrop) {
+    private void bypassSend(ServerPlayer instance, Component component, Operation<Void> original, @Local(argsOnly = true) EntityHitResult hitResult, @Share("bypassDrop") LocalBooleanRef bypassDrop) {
         bypassDrop.set(false);
 
         PokemonEntity pokemonEntity = (PokemonEntity) hitResult.getEntity();
@@ -115,7 +116,7 @@ public abstract class EmptyPokeBallEntityMixin extends ThrowableItemProjectile {
             lang(
                 "capture.attempted_capture",
                 throwerActor.getName(),
-                this.getPokeBall().item().getDescription(),
+                this.getPokeBall().item().getDefaultInstance().getHoverName(),
                 pokemonEntity.getExposedSpecies().getTranslatedName()
             ).withStyle(ChatFormatting.YELLOW)
         );

@@ -10,7 +10,7 @@ import com.necro.asymmetric.battles.common.battle.AsymmetricOptions;
 import kotlin.Unit;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.Map;
 
@@ -29,7 +29,7 @@ public class AsymmetricBattlesAPIClient {
         return new BattleConfigureGUI.BattleTypeTile(
             options,
             format,
-            ResourceLocation.fromNamespaceAndPath(AsymmetricBattlesAPI.MODID, String.format("textures/gui/interact/request/battle_request_%s.png", name)),
+            Identifier.fromNamespaceAndPath(AsymmetricBattlesAPI.MODID, String.format("textures/gui/interact/request/battle_request_%s.png", name)),
             cobblemonResource("textures/gui/interact/request/battle_request_overlay.png"),
             lang("ui.challenge.challenge_title").withStyle(ChatFormatting.BOLD),
             Component.translatable(String.format("asymmetricbattles.battle.types.%ss", name)).withStyle(ChatFormatting.BOLD),
