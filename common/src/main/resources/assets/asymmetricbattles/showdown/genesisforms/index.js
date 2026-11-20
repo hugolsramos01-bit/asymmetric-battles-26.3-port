@@ -62,6 +62,7 @@ function endBattle(battleId) {
 
 function sendBattleMessage(battleId, messages) {
     const battleStream = battleMap.get(battleId);
+    if (!battleStream) return;
     for (const element of messages) {
         battleStream.write(element);
     }
@@ -120,7 +121,20 @@ function afterSpeciesInit() {
 }
 
 function receiveConditionData(conditionId, conditionData) {
-    conditions.Conditions[conditionId] = eval(`(${conditionData})`);
+    const id = toID(conditionId);
+    const parsed = eval(`(${conditionData})`);
+    conditions.Conditions[id] = parsed;
+    if (typeof Dex !== 'undefined' && Dex.dexes) {
+        for (const mod in Dex.dexes) {
+            const moddedDex = Dex.dexes[mod];
+            if (moddedDex && moddedDex.dataCache && moddedDex.dataCache.Conditions) {
+                moddedDex.dataCache.Conditions[id] = parsed;
+            }
+            if (moddedDex && moddedDex.conditions && moddedDex.conditions.conditionCache) {
+                moddedDex.conditions.conditionCache.delete(id);
+            }
+        }
+    }
 }
 
 moves.Moves["terablast"] = {

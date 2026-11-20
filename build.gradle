@@ -9,6 +9,7 @@ subprojects {
     apply plugin: 'dev.architectury.loom-no-remap'
     apply plugin: 'architectury-plugin'
     apply plugin: 'org.jetbrains.kotlin.jvm'
+    base { archivesName = "${rootProject.archives_name}-${project.name}" }
     repositories {
         mavenLocal(); mavenCentral()
         maven { url = uri('https://maven.fabricmc.net/') }
