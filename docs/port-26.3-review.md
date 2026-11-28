@@ -15,6 +15,14 @@ The nested `cloth-config-26.3.158+fabric.jar` declares GNU LGPLv3 in its Fabric
 metadata and contains `LICENSE.md`; this inspection does not decide all binary
 redistribution obligations.
 
+The initial Windows checkout converted two historical Showdown snapshot files
+to CRLF. The loader already normalizes CRLF when comparing them, so this was
+not shown to be a functional failure. The review branch now pins their checkout
+to LF. A second JDK 25 `:fabric:build` succeeded and produced SHA-256
+`10741c75eeea27643a5ba88b3a15c4bfaa189701025be04c9b47be955b19d066`;
+every ZIP entry matched the local Aventura checkpoint artifact byte for byte,
+and the entire JAR hash also matched. This does not add multiplayer coverage.
+
 The checkpoint was also exercised as a dependency of the Raid Dens review
 suite: the latter's real battle test covers selected Showdown loader recovery,
 condition loading, raid damage and reload/cleanup. It is not a comprehensive
