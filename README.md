@@ -12,7 +12,8 @@
 > and remains available under its included [MIT license](LICENSE).
 
 The port is part of a related set of projects: the [Cobblemon Fabric 26.3 port](https://github.com/hugolsramos01-bit/cobblemon-26.3-fabric-port)
-and the [Raid Dens upstream project](https://github.com/necro50n3/cobblemon-raiddens).
+the [Raid Dens 26.3 integration](https://github.com/hugolsramos01-bit/cobblemon-raiddens-26.3-port)
+(currently private and under review), and the [Raid Dens upstream project](https://github.com/necro50n3/cobblemon-raiddens).
 The public Cobblemon repository may have a different version on its default
 branch; use matching 1.8.4/26.3 builds. The Raid Dens link is for attribution,
 not a claim that its upstream download supports 26.3.
