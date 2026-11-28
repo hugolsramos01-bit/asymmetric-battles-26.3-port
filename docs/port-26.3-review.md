@@ -1,5 +1,25 @@
 # Fabric 26.3 public port review
 
+## 1.5.1 integration in progress
+
+The isolated integration branch merges upstream `bf98fc3d3e157d6a6dde6baac25c9a6802f947c7`
+(1.5.1) into the 26.3 review checkpoint. It preserves the 26.3 build and
+Showdown repair/cache work, retains upstream's new loader error logging, and
+adds the RCT API compile-only input to the Fabric source set for its new mixin.
+The merge must still be audited for behavioral parity, optional integrations,
+licensing and an independent external install.
+
+On 28 November 2026 the candidate passed JDK 25 `:fabric:build` (no standalone
+unit tests in that project). Its JAR SHA-256 was
+`635bdf204d012ec9fc43a90a2d4d3ddecc740fff3ceedce08797754780e8b16d`.
+The existing 0.14.3 Raid Dens suite then passed all 15 required server
+GameTests with this exact 1.5.1 JAR, including its current real raid battle and
+Showdown recovery/reload checks; see `C:/dev/logs/raid-asymmetric151-gametest.log`.
+That suite does not cover all new 1.5.1 multi-attacker, player-versus-player,
+RCT or Mega Showdown paths, and it is not a substitute for multiplayer tests.
+
+## Previous 1.4.2 checkpoint
+
 This review branch starts at `bb7cfb3`, the Asymmetric Battles API 1.4.2
 checkpoint used by Aventura r21, descended from the original project. It
 targets Fabric, Minecraft 26.3 and Cobblemon 1.8.4. The included MIT license

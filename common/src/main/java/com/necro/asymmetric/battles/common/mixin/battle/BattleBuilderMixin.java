@@ -1,10 +1,15 @@
 package com.necro.asymmetric.battles.common.mixin.battle;
 
 import com.cobblemon.mod.common.battles.*;
+import com.cobblemon.mod.common.battles.actor.PokemonBattleActor;
+import com.cobblemon.mod.common.entity.npc.NPCBattleActor;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
+import com.necro.asymmetric.battles.common.api.BattleParticipant;
+import net.minecraft.server.level.ServerPlayer;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
 import java.util.Collection;
@@ -26,14 +31,19 @@ public class BattleBuilderMixin {
 //        cir.setReturnValue(AsymmetricBattleBuilder.multiBattle(BattleParticipant.player(player, leadingPokemon), BattleParticipant.wild(pokemonEntity)));
 //    }
 
-    @WrapOperation(method = { "pvp1v1*", "pvp2v2*", "pve*", "pvn*" }, at = @At(value = "INVOKE", target = "Ljava/util/Collection;add(Ljava/lang/Object;)Z"), remap = false)
-    private static boolean cancelInsufficientPokemonError(Collection<BattleStartError> set, Object error, Operation<Boolean> original) {
-        if (aba_shouldCancel(error)) return false;
-        return original.call(set, error);
+    @ModifyExpressionValue(method = "pve*", at = @At(value = "NEW", target = "Lcom/cobblemon/mod/common/battles/actor/PokemonBattleActor;"), remap = false)
+    private PokemonBattleActor replaceWildActor(PokemonBattleActor original) {
+        return BattleParticipant.wild(original.getEntity()).toActor();
     }
 
-    @Unique
-    private static boolean aba_shouldCancel(Object error) {
-        return error instanceof InsufficientPokemonError;
+    @ModifyExpressionValue(method = "pvn*", at = @At(value = "NEW", target = "Lcom/cobblemon/mod/common/entity/npc/NPCBattleActor;"), remap = false)
+    private NPCBattleActor replaceNPCActor(NPCBattleActor original, @Local(argsOnly = true) ServerPlayer player) {
+        return BattleParticipant.npc(original.getNpc(), player).toActor();
+    }
+
+    @WrapOperation(method = { "pvp1v1*", "pvp2v2*", "pve*", "pvn*" }, at = @At(value = "INVOKE", target = "Ljava/util/Collection;add(Ljava/lang/Object;)Z"), remap = false)
+    private static boolean cancelInsufficientPokemonError(Collection<BattleStartError> set, Object error, Operation<Boolean> original) {
+        if (error instanceof InsufficientPokemonError) return false;
+        return original.call(set, error);
     }
 }

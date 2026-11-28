@@ -10,6 +10,7 @@ dependencies {
     implementation "maven.modrinth:cloth-config:$rootProject.cloth_config_version"
     include "maven.modrinth:cloth-config:$rootProject.cloth_config_version"
     implementation files(findProperty('cobblemonFabricJar') ?: rootProject.file('../cobblemon-184-public-prep/fabric/build/libs/Cobblemon-fabric-1.8.4+26.3.jar'))
+    compileOnly files(findProperty('rctApiJar') ?: rootProject.file('../rctapi-26.3-port/fabric/build/libs/rctapi-fabric-26.3-0.16.2-beta-mc26.3-dev-dev-shadow.jar'))
     compileOnly files(findProperty('megaShowdownJar') ?: rootProject.file('../mega-showdown-184-compat/fabric/build/libs/mega_showdown-fabric-1.3.1+1.8.2+26.3-private-itemfix1.jar'))
     common(project(path: ':common')) { transitive = false }
 }

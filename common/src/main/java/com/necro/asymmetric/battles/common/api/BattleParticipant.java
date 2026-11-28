@@ -4,6 +4,7 @@ import com.cobblemon.mod.common.Cobblemon;
 import com.cobblemon.mod.common.CobblemonMemories;
 import com.cobblemon.mod.common.api.battles.model.actor.BattleActor;
 import com.cobblemon.mod.common.api.battles.model.ai.BattleAI;
+import com.cobblemon.mod.common.api.storage.party.PartyStore;
 import com.cobblemon.mod.common.battles.actor.PlayerBattleActor;
 import com.cobblemon.mod.common.battles.actor.PokemonBattleActor;
 import com.cobblemon.mod.common.battles.ai.RandomBattleAI;
@@ -15,6 +16,9 @@ import com.cobblemon.mod.common.pokemon.Pokemon;
 import com.cobblemon.mod.common.util.PlayerExtensionsKt;
 import com.necro.asymmetric.battles.common.api.actor.DummyBattleActor;
 import com.necro.asymmetric.battles.common.api.actor.HordeBattleActor;
+import com.necro.asymmetric.battles.common.api.actor.multi.MultiAttackNPCBattleActor;
+import com.necro.asymmetric.battles.common.api.actor.multi.MultiAttackPokemonBattleActor;
+import com.necro.asymmetric.battles.common.util.MultiAttackHelper;
 import kotlin.Unit;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -100,6 +104,7 @@ public interface BattleParticipant<T extends BattleActor> {
 
     /**
      * Creates a wild {@link PokemonBattleActor} participant from an in-world Pokémon entity.
+     * Will automatically convert the Pokémon to a {@link MultiAttackPokemonBattleActor} if valid.
      *
      * @param pokemonEntity The wild Pokémon entity.
      * @return A participant supplying a {@link PokemonBattleActor}.
@@ -110,8 +115,9 @@ public interface BattleParticipant<T extends BattleActor> {
 
     /**
      * Creates a wild {@link PokemonBattleActor} participant from a Pokémon instance.
+     * Will automatically convert the Pokémon to a {@link MultiAttackPokemonBattleActor} if valid.
      *
-     * @param pokemon The Pokémon instance.
+     * @param pokemon  The Pokémon instance.
      * @return A participant supplying a {@link PokemonBattleActor}.
      */
     static BattleParticipant<PokemonBattleActor> wild(Pokemon pokemon) {
@@ -120,42 +126,97 @@ public interface BattleParticipant<T extends BattleActor> {
 
     /**
      * Creates a wild {@link PokemonBattleActor} participant from an in-world Pokémon entity.
+     * Will automatically convert the Pokémon to a {@link MultiAttackPokemonBattleActor} if valid.
      *
      * @param pokemonEntity The wild Pokémon entity.
      * @param battleAI      The AI controller determining move selections.
      * @return A participant supplying a {@link PokemonBattleActor}.
      */
     static BattleParticipant<PokemonBattleActor> wild(PokemonEntity pokemonEntity, BattleAI battleAI) {
-        return wild(pokemonEntity.getPokemon(), battleAI);
+        return wild(pokemonEntity.getPokemon(), Cobblemon.config.getDefaultFleeDistance(), battleAI);
     }
 
     /**
      * Creates a wild {@link PokemonBattleActor} participant from a Pokémon instance.
+     * Will automatically convert the Pokémon to a {@link MultiAttackPokemonBattleActor} if valid.
      *
      * @param pokemon  The Pokémon instance.
      * @param battleAI The AI controller determining move selections.
      * @return A participant supplying a {@link PokemonBattleActor}.
      */
     static BattleParticipant<PokemonBattleActor> wild(Pokemon pokemon, BattleAI battleAI) {
-        return () -> new PokemonBattleActor(
-            pokemon.getUuid(),
-            new BattlePokemon(pokemon, pokemon, p -> Unit.INSTANCE),
-            Cobblemon.config.getDefaultFleeDistance(),
-            battleAI
-        );
+        return wild(pokemon, Cobblemon.config.getDefaultFleeDistance(), battleAI);
+    }
+
+    /**
+     * Creates a wild {@link PokemonBattleActor} participant from an in-world Pokémon entity.
+     * Will automatically convert the Pokémon to a {@link MultiAttackPokemonBattleActor} if valid.
+     *
+     * @param pokemonEntity The wild Pokémon entity.
+     * @param fleeDistance  The distance at which the Pokémon will flee.
+     * @param battleAI      The AI controller determining move selections.
+     * @return A participant supplying a {@link PokemonBattleActor}.
+     */
+    static BattleParticipant<PokemonBattleActor> wild(PokemonEntity pokemonEntity, float fleeDistance, BattleAI battleAI) {
+        return wild(pokemonEntity.getPokemon(), fleeDistance, battleAI);
+    }
+
+    /**
+     * Creates a wild {@link PokemonBattleActor} participant from a Pokémon instance.
+     * Will automatically convert the Pokémon to a {@link MultiAttackPokemonBattleActor} if valid.
+     *
+     * @param pokemon  The Pokémon instance.
+     * @param fleeDistance  The distance at which the Pokémon will flee.
+     * @param battleAI The AI controller determining move selections.
+     * @return A participant supplying a {@link PokemonBattleActor}.
+     */
+    static BattleParticipant<PokemonBattleActor> wild(Pokemon pokemon, float fleeDistance, BattleAI battleAI) {
+        if (MultiAttackHelper.canMultiAttack(pokemon)) {
+            return () -> new MultiAttackPokemonBattleActor(pokemon.getUuid(), new BattlePokemon(pokemon, pokemon, p -> Unit.INSTANCE), fleeDistance, battleAI);
+        }
+        else {
+            return () -> new PokemonBattleActor(pokemon.getUuid(), new BattlePokemon(pokemon, pokemon, p -> Unit.INSTANCE), fleeDistance, battleAI);
+        }
     }
 
     /**
      * Creates an {@link NPCBattleActor} participant from a trainer NPC entity.
+     * Will automatically convert the NPC to a {@link MultiAttackNPCBattleActor} if valid.
      *
-     * @param npc The NPC entity.
+     * @param npcEntity The NPC entity.
+     * @param players   The player(s) battling the NPC.
      * @return A participant supplying an {@link NPCBattleActor}.
      */
-    static BattleParticipant<NPCBattleActor> npc(@NotNull NPCEntity npc) {
-        return () -> {
-            assert npc.getParty() != null && npc.getSkill() != null;
-            return new NPCBattleActor(npc, npc.getParty(), npc.getSkill());
-        };
+    static BattleParticipant<NPCBattleActor> npc(@NotNull NPCEntity npcEntity, List<ServerPlayer> players) {
+        PartyStore party = npcEntity.getPartyForChallenge(players);
+        assert party != null;
+        int skill = npcEntity.getSkill() != null ? npcEntity.getSkill() : npcEntity.getNpc().getSkill();
+        boolean canMultiAttack = party.toGappyList().stream().anyMatch(pokemon -> pokemon != null && MultiAttackHelper.canMultiAttack(pokemon));
+        if (canMultiAttack) return () -> new MultiAttackNPCBattleActor(npcEntity, party, skill);
+        else return () -> new NPCBattleActor(npcEntity, party, skill);
+    }
+
+    /**
+     * Creates an {@link NPCBattleActor} participant from a trainer NPC entity.
+     * Will automatically convert the NPC to a {@link MultiAttackNPCBattleActor} if valid.
+     *
+     * @param npcEntity The NPC entity.
+     * @param player    The player battling the NPC.
+     * @return A participant supplying an {@link NPCBattleActor}.
+     */
+    static BattleParticipant<NPCBattleActor> npc(@NotNull NPCEntity npcEntity, ServerPlayer player) {
+        return npc(npcEntity, List.of(player));
+    }
+
+    /**
+     * Creates an {@link NPCBattleActor} participant from a trainer NPC entity.
+     * Will automatically convert the NPC to a {@link MultiAttackNPCBattleActor} if valid.
+     *
+     * @param npcEntity The NPC entity.
+     * @return A participant supplying an {@link NPCBattleActor}.
+     */
+    static BattleParticipant<NPCBattleActor> npc(@NotNull NPCEntity npcEntity) {
+        return npc(npcEntity, List.of());
     }
 
     /**

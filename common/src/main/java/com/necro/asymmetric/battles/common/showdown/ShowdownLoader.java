@@ -134,7 +134,10 @@ public abstract class ShowdownLoader {
 
     private void yoink(String resourcePath, Path targetPath) throws IOException {
         try (InputStream inputStream = getClass().getClassLoader().getResourceAsStream(resourcePath)) {
-            if (inputStream == null) return;
+            if (inputStream == null) {
+                AsymmetricBattlesAPI.LOGGER.error("Failed to load js override: {}", resourcePath);
+                return;
+            }
             Files.copy(inputStream, targetPath, StandardCopyOption.REPLACE_EXISTING);
         }
     }

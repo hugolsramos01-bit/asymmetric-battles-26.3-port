@@ -1,1 +1,1 @@
-- Fixed battles hanging when an SOS call doesn't trigger or fails.
+- Fixed issue with starting battles with NPCs.

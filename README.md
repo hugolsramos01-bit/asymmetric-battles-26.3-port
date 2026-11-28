@@ -6,7 +6,7 @@
 # Asymmetric Battles API
 
 > **Community Fabric 26.3 port, under review.** This development branch adapts
-> Asymmetric Battles API 1.4.2 for Minecraft 26.3 and Cobblemon 1.8.4. It is
+> Asymmetric Battles API 1.5.1 for Minecraft 26.3 and Cobblemon 1.8.4. It is
 > not an official release and does not establish support for NeoForge or other
 > Minecraft versions. The original project is by [necro50n3 and contributors](https://github.com/necro50n3/asymmetric-battles-api)
 > and remains available under its included [MIT license](LICENSE).
@@ -40,11 +40,13 @@ Asymmetric Battles API lifts core restrictions around Cobblemon's and Showdown's
 - Allows starting Double and Triple battles (and the new formats) with fewer than the required number of Pokémon.
 - Allows Multi Battles to start with only one actor on either side.
 - Allows actors to join Multi Battles after they have already started.
+- Allows Pokémon backed by an AI (Trainers, Wild Pokémon, etc) to attack multiple times per turn by giving it the `attacks_per_turn` aspect.
 
 ## Compatibilities
 Asymmetric Battles API heavily modifies the showdown files and may cause incompatibility issues with mods that do similar things, but includes built-in compatibility with a few popular mods.
 - Mega Showdown
 - Genesis Forms
+- RCT API
 
 ## For Developers
 <details>
