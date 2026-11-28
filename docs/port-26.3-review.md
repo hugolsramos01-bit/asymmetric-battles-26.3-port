@@ -11,6 +11,9 @@ The resulting development JAR has SHA-256
 `996c2bbbfd47c5bbabbad215b1d3e07a70afde9a4388d1c51d920dc5e174291b`, includes
 `LICENSE_asymmetricbattles`, and nests Cloth Config. This does not establish
 artifact redistribution readiness or prove all required third-party notices.
+The nested `cloth-config-26.3.158+fabric.jar` declares GNU LGPLv3 in its Fabric
+metadata and contains `LICENSE.md`; this inspection does not decide all binary
+redistribution obligations.
 
 The checkpoint was also exercised as a dependency of the Raid Dens review
 suite: the latter's real battle test covers selected Showdown loader recovery,
