@@ -5,6 +5,31 @@
 
 # Asymmetric Battles API
 
+> **Community Fabric 26.3 port, under review.** This development branch adapts
+> Asymmetric Battles API 1.4.2 for Minecraft 26.3 and Cobblemon 1.8.4. It is
+> not an official release and does not establish support for NeoForge or other
+> Minecraft versions. The original project is by [necro50n3 and contributors](https://github.com/necro50n3/asymmetric-battles-api)
+> and remains available under its included [MIT license](LICENSE).
+
+The port is part of a related set of projects: the [Cobblemon Fabric 26.3 port](https://github.com/hugolsramos01-bit/cobblemon-26.3-fabric-port)
+and the [Raid Dens upstream project](https://github.com/necro50n3/cobblemon-raiddens).
+The public Cobblemon repository may have a different version on its default
+branch; use matching 1.8.4/26.3 builds. The Raid Dens link is for attribution,
+not a claim that its upstream download supports 26.3.
+
+This branch was used in automated Raid Dens battle tests, including Showdown
+condition loading, shared damage and reload cleanup. Those tests do not prove
+every battle format, optional-mod combination or two-player scenario. The port
+and compatible distributions are still being prepared.
+
+To build, use JDK 25 and supply compatible Cobblemon 1.8.4/26.3 common and
+Fabric JARs via Gradle properties `cobblemonCommonJar` and
+`cobblemonFabricJar`. The optional compile-only inputs `rctApiJar` and
+`megaShowdownJar` may also need paths for their respective integration sources.
+Defaults in the Gradle files point at sibling development checkouts and are not
+automatically published dependencies. See `gradle.properties` for the versions
+used for this port.
+
 ## Expand the capabilities of Cobblemon's battle engine!
 
 Asymmetric Battles API lifts core restrictions around Cobblemon's and Showdown's battle engine allowing for some truly wild battles.
