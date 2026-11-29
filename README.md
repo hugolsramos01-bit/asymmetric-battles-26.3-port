@@ -25,8 +25,11 @@ and compatible distributions are still being prepared.
 
 To build, use JDK 25 and supply compatible Cobblemon 1.8.4/26.3 common and
 Fabric JARs via Gradle properties `cobblemonCommonJar` and
-`cobblemonFabricJar`. The optional compile-only inputs `rctApiJar` and
-`megaShowdownJar` may also need paths for their respective integration sources.
+`cobblemonFabricJar`. Build the [RCT API 26.3 source port](https://github.com/hugolsramos01-bit/rctapi-26.3-fabric-port)
+and pass its local JAR as `rctApiJar` to compile the RCT integration. For Mega
+Showdown, the build uses the original published artifact as a compile-only
+dependency unless `megaShowdownJar` supplies another local file. The original
+Mega artifact is not a compatible 26.3 runtime mod.
 Defaults in the Gradle files point at sibling development checkouts and are not
 automatically published dependencies. See `gradle.properties` for the versions
 used for this port.

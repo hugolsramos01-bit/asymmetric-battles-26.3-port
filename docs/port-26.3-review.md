@@ -25,6 +25,12 @@ No player connected, Mega Showdown and RCT were absent, and the server logged
 Cobblemon brewing-recipe placement warnings. This is an installation smoke
 check, not a battle or multiplayer validation.
 
+The 1.5.1 source also compiled using a local JAR built from the public RCT API
+26.3 candidate and the original Mega Showdown artifact as compile-only input.
+With that RCT API candidate loaded, the sanitized Raid Dens 0.14.4 server
+suite passed all 17 required GameTests. This covers coexistence for those
+scenarios, not a battle against an RCT trainer or Mega Showdown at runtime.
+
 ## Previous 1.4.2 checkpoint
 
 This review branch starts at `bb7cfb3`, the Asymmetric Battles API 1.4.2
