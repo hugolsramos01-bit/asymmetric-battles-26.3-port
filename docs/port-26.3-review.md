@@ -30,6 +30,9 @@ The 1.5.1 source also compiled using a local JAR built from the public RCT API
 With that RCT API candidate loaded, the sanitized Raid Dens 0.14.4 server
 suite passed all 17 required GameTests. This covers coexistence for those
 scenarios, not a battle against an RCT trainer or Mega Showdown at runtime.
+The test debug log confirms that the Asymmetric `BattleManagerMixin` was
+applied to RCT API's `BattleManager`; it does not prove the injected path was
+executed in a trainer battle.
 
 ## Previous 1.4.2 checkpoint
 
