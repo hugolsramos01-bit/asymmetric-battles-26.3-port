@@ -18,6 +18,13 @@ Showdown recovery/reload checks; see `C:/dev/logs/raid-asymmetric151-gametest.lo
 That suite does not cover all new 1.5.1 multi-attacker, player-versus-player,
 RCT or Mega Showdown paths, and it is not a substitute for multiplayer tests.
 
+The 1.5.1 development JAR was subsequently started with the public Cobblemon
+1.8.4 audit JAR and the sanitized Raid Dens 0.14.4 development JAR in a new
+loopback-only dedicated server. A datapack reload and clean shutdown succeeded.
+No player connected, Mega Showdown and RCT were absent, and the server logged
+Cobblemon brewing-recipe placement warnings. This is an installation smoke
+check, not a battle or multiplayer validation.
+
 ## Previous 1.4.2 checkpoint
 
 This review branch starts at `bb7cfb3`, the Asymmetric Battles API 1.4.2
