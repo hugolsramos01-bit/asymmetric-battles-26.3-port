@@ -22,7 +22,7 @@ not a claim that its upstream download supports 26.3.
 This branch was used in automated Raid Dens battle tests, including Showdown
 condition loading, shared damage and reload cleanup. Those tests do not prove
 every battle format, optional-mod combination or two-player scenario. The port
-and compatible distributions are still being prepared.
+and compatible distributions are still being prepared. A [dev.1 pre-release JAR](https://github.com/hugolsramos01-bit/asymmetric-battles-26.3-port/releases/tag/asymmetric-1.5.1-26.3-dev.1) is available for testing with matching 26.3 ports.
 
 To build, use JDK 25 and supply compatible Cobblemon 1.8.4/26.3 common and
 Fabric JARs via Gradle properties `cobblemonCommonJar` and
