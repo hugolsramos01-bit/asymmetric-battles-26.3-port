@@ -22,7 +22,15 @@ not a claim that its upstream download supports 26.3.
 This branch was used in automated Raid Dens battle tests, including Showdown
 condition loading, shared damage and reload cleanup. Those tests do not prove
 every battle format, optional-mod combination or two-player scenario. The port
-and compatible distributions are still being prepared. A [dev.1 pre-release JAR](https://github.com/hugolsramos01-bit/asymmetric-battles-26.3-port/releases/tag/asymmetric-1.5.1-26.3-dev.1) is available for testing with matching 26.3 ports.
+and compatible distributions are still being prepared. A [dev.2 pre-release JAR](https://github.com/hugolsramos01-bit/asymmetric-battles-26.3-port/releases/tag/asymmetric-1.5.1-26.3-dev.2) is available for testing with matching 26.3 ports.
+
+**dev.2 target-selection fix:** the previous build crashed when a raid move opened
+the target selector. Cobblemon 1.8.4 already handles empty target slots; the old
+null-handling mixin targeted bytecode no longer present and has been removed.
+With the dev.2 candidate on an offline dedicated server and client in separate
+processes, a test helper opened a Zubat den, chose a move through the battle GUI,
+won the raid and selected an item reward. The saved player inventory contained a
+raid pouch. This does not validate authenticated multiplayer or every battle format.
 
 To build, use JDK 25 and supply compatible Cobblemon 1.8.4/26.3 common and
 Fabric JARs via Gradle properties `cobblemonCommonJar` and
